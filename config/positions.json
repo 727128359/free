@@ -1,0 +1,40 @@
+{
+    "_comment": "屏幕与交互元素的位置模板，请根据自身分辨率重新标定。坐标格式为 [x, y]，单位像素。",
+    "coordinate_mode": "absolute",
+    "_note_coordinate_mode": "absolute 表示基于主显示器左上角的绝对坐标；relative 可表示相对于游戏窗口的坐标。",
+    "ui_elements": {
+        "map_device": {
+            "position": [960, 540],
+            "_note_position": "地图装置中心点，用于放置地图或启动 Ultimatum。"
+        },
+        "ultimatum_pedestal": {
+            "position": [1420, 680],
+            "_note_position": "Ultimatum 试炼祭坛位置，识别奖励与选项。"
+        },
+        "stash": {
+            "position": [320, 780],
+            "_note_position": "仓库箱子的位置，用于存放战利品。"
+        },
+        "npc_vendor": {
+            "position": [1180, 820],
+            "_note_position": "常用 NPC（如 Einhar、Kirac 等）的对话位置。"
+        }
+    },
+    "screen_regions": {
+        "loot_scan_area": {
+            "left_top": [600, 300],
+            "right_bottom": [1320, 900],
+            "_note": "扫描掉落物文本的屏幕区域，范围过大会影响性能。"
+        },
+        "minimap": {
+            "left_top": [1560, 90],
+            "right_bottom": [1900, 360],
+            "_note": "小地图截图范围，用于路径规划或怪物密度分析。"
+        },
+        "health_globe": {
+            "left_top": [140, 870],
+            "right_bottom": [420, 1030],
+            "_note": "生命球范围，可用于检测危险状态。"
+        }
+    }
+}

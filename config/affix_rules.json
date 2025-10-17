@@ -1,0 +1,71 @@
+{
+    "_comment": "战利品词缀与价值评估规则模板。根据个人策略自定义关键词、优先级与处理动作。",
+    "defaults": {
+        "compare_mode": "contains",
+        "_note_compare_mode": "关键词匹配方式，可选 equals/contains/regex。",
+        "on_unknown": "inspect",
+        "_note_on_unknown": "当词缀未命中任何规则时的处理方式：ignore/inspect/log。"
+    },
+    "rules": [
+        {
+            "name": "高价值通货",
+            "_note_name": "用于任何想要优先拾取的高级通货。",
+            "keywords": [
+                "Divine Orb",
+                "Exalted Orb",
+                "Mirror Shard"
+            ],
+            "_note_keywords": "OCR 识别文本中的关键字，区分大小写请结合实际效果调整。",
+            "priority": 100,
+            "_note_priority": "数值越大优先级越高，可用于排序拾取顺序。",
+            "actions": [
+                "highlight",
+                "pickup"
+            ],
+            "_note_actions": "可配置 highlight/pickup/log/skip 等动作。",
+            "conditions": {
+                "rarity": "currency",
+                "_note_rarity": "可选 currency/unique/rare/magic/normal。",
+                "min_stack_size": 1,
+                "_note_min_stack_size": "通货堆叠数量的下限，避免拾取数量过少的掉落。"
+            }
+        },
+        {
+            "name": "六连底材",
+            "_note_name": "用于识别可供售卖或制作的六连装备。",
+            "keywords": [
+                "6-Linked",
+                "六连"
+            ],
+            "priority": 80,
+            "actions": [
+                "highlight",
+                "inspect"
+            ],
+            "conditions": {
+                "rarity": "rare",
+                "_note_rarity": "默认识别稀有六连，如需包括传奇可自行调整。",
+                "item_level_min": 80,
+                "_note_item_level_min": "需要达到的最低物品等级，以便工艺使用。"
+            }
+        },
+        {
+            "name": "危险词缀",
+            "_note_name": "用于标记需要警惕的地图或 Ultimatum 词缀。",
+            "keywords": [
+                "物理反射",
+                "范围扩大",
+                "无法回复"
+            ],
+            "priority": 60,
+            "actions": [
+                "log",
+                "skip"
+            ],
+            "conditions": {
+                "context": "map_mod",
+                "_note_context": "区分掉落词缀与地图词缀等不同语境。"
+            }
+        }
+    ]
+}

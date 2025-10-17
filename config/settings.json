@@ -1,0 +1,40 @@
+{
+    "_comment": "全局运行时配置模板，根据本地环境与偏好进行调整。请在复制后再进行修改，不要直接编辑模板。",
+    "general": {
+        "resolution": "1920x1080",
+        "_note_resolution": "游戏窗口或全屏的目标分辨率，决定截图与坐标的匹配方式。",
+        "run_mode": "windowed",
+        "_note_run_mode": "可选 windowed/fullscreen/borderless，用于记录窗口处理方式。",
+        "capture_interval_ms": 120,
+        "_note_capture_interval_ms": "两次屏幕截图之间的间隔（毫秒），间隔越短响应越快但占用越高。"
+    },
+    "performance": {
+        "max_cpu_usage": 0.7,
+        "_note_max_cpu_usage": "允许脚本占用的 CPU 百分比上限，用于自适应节流。",
+        "max_gpu_usage": 0.8,
+        "_note_max_gpu_usage": "显卡处理任务的估计上限，供后续性能监控模块参考。"
+    },
+    "ocr": {
+        "languages": [
+            "chi_sim",
+            "eng"
+        ],
+        "_note_languages": "Tesseract 使用的语言包，请确保已在系统中安装。",
+        "min_confidence": 0.78,
+        "_note_min_confidence": "OCR 识别可信度阈值，低于该值的文本将被忽略或再次识别。",
+        "preprocess_pipeline": [
+            "grayscale",
+            "threshold",
+            "denoise"
+        ],
+        "_note_preprocess_pipeline": "截图在送入 OCR 之前的预处理步骤，从上到下依次执行。"
+    },
+    "automation": {
+        "fuzzy_match": true,
+        "_note_fuzzy_match": "是否对识别出的文本进行模糊匹配，以提升对随机词缀的容错。",
+        "safety_delay_ms": 50,
+        "_note_safety_delay_ms": "执行连续热键操作前的延迟（毫秒），防止误触或卡顿。",
+        "retry_limit": 3,
+        "_note_retry_limit": "当某个动作失败时的最大重试次数。"
+    }
+}

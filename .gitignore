@@ -33,7 +33,8 @@ build/
 .env.*.local
 
 # Logs
-logs/
+logs/*
+!logs/.gitkeep
 *.log
 
 # OS files
