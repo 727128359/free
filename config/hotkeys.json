@@ -1,0 +1,27 @@
+{
+    "_comment": "热键映射模板，以功能名称为 key，值为组合键字符串。组合键语法遵循 PyAutoGUI/ pynput 约定。",
+    "global": {
+        "toggle_bot": "ctrl+alt+f12",
+        "_note_toggle_bot": "启动或暂停自动化脚本。",
+        "panic_stop": "ctrl+shift+esc",
+        "_note_panic_stop": "立即停止所有操作并释放键鼠。",
+        "screenshot": "ctrl+f10",
+        "_note_screenshot": "捕获当前屏幕并保存到 data/ 目录，便于调试 OCR。"
+    },
+    "combat": {
+        "primary_skill": "mouse1",
+        "_note_primary_skill": "主攻击技能对应的鼠标或键盘输入。",
+        "secondary_skill": "q",
+        "_note_secondary_skill": "常驻增益或位移技能。",
+        "flask_rotation": ["1", "2", "3", "4", "5"],
+        "_note_flask_rotation": "按顺序依次触发的药剂槽位，可根据需要增删。"
+    },
+    "utility": {
+        "open_stash": "ctrl+shift+s",
+        "_note_open_stash": "前往仓库后打开储物箱的快捷键组合。",
+        "portal": "t",
+        "_note_portal": "释放回程传送门或绑定的传送技能。",
+        "accept_ultimatum": "enter",
+        "_note_accept_ultimatum": "确认 Ultimatum 奖励或继续挑战。"
+    }
+}

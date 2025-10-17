@@ -1,0 +1,33 @@
+{
+    "_comment": "用于颜色阈值匹配的模板。颜色以 RGB 表示，区间定义 [min, max]。请根据实际截图使用取色工具校准。",
+    "mode": "rgb",
+    "_note_mode": "支持 rgb 或 hsv，若使用 hsv 请确保颜色值落在 0-255 范围内。",
+    "thresholds": {
+        "currency": {
+            "min": [180, 140, 60],
+            "max": [255, 215, 120],
+            "_note": "通货类掉落的文字/光束颜色区间。"
+        },
+        "unique_item": {
+            "min": [150, 70, 0],
+            "max": [255, 160, 60],
+            "_note": "传奇物品的颜色范围，用于高亮识别。"
+        },
+        "rare_item": {
+            "min": [150, 120, 30],
+            "max": [255, 220, 90],
+            "_note": "稀有掉落的颜色区间，可与词缀规则结合。"
+        },
+        "ultimatum_reward": {
+            "min": [120, 0, 0],
+            "max": [220, 60, 60],
+            "_note": "Ultimatum 奖励选项边框或文本颜色，用于定位。"
+        }
+    },
+    "postprocess": {
+        "blur_kernel": 3,
+        "_note_blur_kernel": "颜色匹配前的模糊核尺寸，减轻噪点影响。",
+        "morphology": "open",
+        "_note_morphology": "二值化后的形态学操作，可选 open/close/dilate/erode。"
+    }
+}
